@@ -20,7 +20,7 @@ const ProfileScreen = ({ route, navigation }) => {
   const [newPostContent, setNewPostContent] = useState('');
   const [selectedImage, setSelectedImage] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
-  const [currentUser, setCurrentUser] = useState(user); // Add this state
+  const [currentUser, setCurrentUser] = useState(user);
 
   // Load user's posts
   const loadPosts = async () => {
@@ -55,11 +55,37 @@ const ProfileScreen = ({ route, navigation }) => {
       setNewPostContent('');
       setSelectedImage(null);
       setShowAddPost(false);
-      await loadPosts(); // Reload posts
+      await loadPosts();
       Alert.alert('Success', 'Post created successfully!');
     } catch (error) {
       Alert.alert('Error', 'Failed to create post');
     }
+  };
+
+  // Logout function
+  const handleLogout = () => {
+    Alert.alert(
+      'Logout',
+      'Are you sure you want to logout?',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Logout',
+          style: 'destructive',
+          onPress: () => {
+            // Clear any user data or session if needed
+            // Navigate back to Login screen and reset navigation stack
+            navigation.reset({
+              index: 0,
+              routes: [{ name: 'Login' }],
+            });
+          },
+        },
+      ]
+    );
   };
 
   // Format date
@@ -124,15 +150,29 @@ const ProfileScreen = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
-      {/* Header with Messenger Icon */}
+      {/* Header with App Info, Messenger, and Logout */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Profile</Text>
-        <TouchableOpacity 
-          style={styles.messengerButton}
-          onPress={() => navigation.navigate('Messenger', { user: currentUser })}
-        >
-          <Text style={styles.messengerIcon}>💬</Text>
-        </TouchableOpacity>
+        <View style={styles.headerButtons}>
+          <TouchableOpacity 
+            style={styles.appInfoButton}
+            onPress={() => navigation.navigate('AppInfo')}
+          >
+            <Text style={styles.appInfoButtonText}>App Info</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.messengerButton}
+            onPress={() => navigation.navigate('Messenger', { user: currentUser })}
+          >
+            <Text style={styles.messengerIcon}>💬</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.logoutButton}
+            onPress={handleLogout}
+          >
+            <Text style={styles.logoutButtonText}>Logout</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       <ScrollView style={styles.scrollView}>
@@ -208,6 +248,7 @@ const ProfileScreen = ({ route, navigation }) => {
             <TextInput
               style={styles.postInput}
               placeholder="What's on your mind?"
+              placeholderTextColor="#999"  // Added placeholder color
               value={newPostContent}
               onChangeText={setNewPostContent}
               multiline
@@ -290,11 +331,39 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#333',
   },
+  headerButtons: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  appInfoButton: {
+    backgroundColor: '#FF9500',
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 6,
+    marginRight: 10,
+  },
+  appInfoButtonText: {
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: 14,
+  },
   messengerButton: {
     padding: 8,
+    marginRight: 10,
   },
   messengerIcon: {
     fontSize: 24,
+  },
+  logoutButton: {
+    backgroundColor: '#FF3B30',
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 6,
+  },
+  logoutButtonText: {
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: 14,
   },
   scrollView: {
     flex: 1,
@@ -418,6 +487,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     minHeight: 100,
     textAlignVertical: 'top',
+    color: '#000', // Added text color
   },
   imagePreviewContainer: {
     position: 'relative',

@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "LoginRegisterFinalsAct",
-    "slug": "LoginRegisterFinalsAct",
+    "name": "Suarez_K.",
+    "slug": "Suarez_Ken",
     "version": "1.0.0",
+    "icon": "./assets/adaptive-icon.png", 
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
@@ -16,17 +16,19 @@
       "supportsTablet": true
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.suarezk.socialapp"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-sqlite"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a6358e92-82f3-4557-9471-5e16d4a0f860"
+      }
+    }
   }
 }

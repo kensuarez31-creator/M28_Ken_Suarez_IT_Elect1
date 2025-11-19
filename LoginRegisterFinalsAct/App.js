@@ -7,6 +7,7 @@ import ProfileScreen from './ProfileScreen';
 import EditProfileScreen from './EditProfileScreen';
 import CommentsScreen from './CommentsScreen';
 import MessengerScreen from './MessengerScreen'; 
+import AppInfoScreen from './AppInfoScreen';
 
 
 const Stack = createNativeStackNavigator();
@@ -42,6 +43,8 @@ export default function App() {
         />
         
         <Stack.Screen name="Messenger" component={MessengerScreen} options={{ headerShown: false }} />
+            
+            <Stack.Screen name="AppInfo" component={AppInfoScreen} options={{ headerShown: false }} />
             
       </Stack.Navigator>
     </NavigationContainer>

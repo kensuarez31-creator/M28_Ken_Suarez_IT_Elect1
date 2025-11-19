@@ -58,6 +58,7 @@ const LoginScreen = ({ navigation }) => {
       <TextInput
         style={styles.input}
         placeholder="Email"
+        placeholderTextColor="#999"  // Added explicit placeholder color
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
@@ -68,6 +69,7 @@ const LoginScreen = ({ navigation }) => {
       <TextInput
         style={styles.input}
         placeholder="Password"
+        placeholderTextColor="#999"  // Added explicit placeholder color
         value={password}
         onChangeText={setPassword}
         secureTextEntry
@@ -136,6 +138,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ddd',
     fontSize: 16,
+    color: '#000', // Added explicit text color
   },
   button: {
     backgroundColor: '#007AFF',

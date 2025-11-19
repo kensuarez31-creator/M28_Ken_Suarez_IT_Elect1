@@ -23,56 +23,55 @@ const RegisterScreen = ({ navigation }) => {
     }
   };
 
-
-const handleRegister = async () => {
-  if (!dbReady) {
-    Alert.alert('Please wait', 'Database is still initializing...');
-    return;
-  }
-
-  if (!name || !email || !password || !confirmPassword) {
-    Alert.alert('Error', 'Please fill in all fields');
-    return;
-  }
-
-  if (password !== confirmPassword) {
-    Alert.alert('Error', 'Passwords do not match');
-    return;
-  }
-
-  if (password.length < 6) {
-    Alert.alert('Error', 'Password must be at least 6 characters long');
-    return;
-  }
-
-  setLoading(true);
-  try {
-    const userExists = await checkUserExists(email);
-    if (userExists) {
-      Alert.alert('Error', 'User with this email already exists');
+  const handleRegister = async () => {
+    if (!dbReady) {
+      Alert.alert('Please wait', 'Database is still initializing...');
       return;
     }
 
-    await registerUser(email, password, name);
-    Alert.alert('Success', 'Registration successful! Please login.', [
-      {
-        text: 'OK',
-        onPress: () => {
-          // Clear fields and go back to login
-          setName('');
-          setEmail('');
-          setPassword('');
-          setConfirmPassword('');
-          navigation.navigate('Login');
+    if (!name || !email || !password || !confirmPassword) {
+      Alert.alert('Error', 'Please fill in all fields');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      Alert.alert('Error', 'Passwords do not match');
+      return;
+    }
+
+    if (password.length < 6) {
+      Alert.alert('Error', 'Password must be at least 6 characters long');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const userExists = await checkUserExists(email);
+      if (userExists) {
+        Alert.alert('Error', 'User with this email already exists');
+        return;
+      }
+
+      await registerUser(email, password, name);
+      Alert.alert('Success', 'Registration successful! Please login.', [
+        {
+          text: 'OK',
+          onPress: () => {
+            // Clear fields and go back to login
+            setName('');
+            setEmail('');
+            setPassword('');
+            setConfirmPassword('');
+            navigation.navigate('Login');
+          },
         },
-      },
-    ]);
-  } catch (error) {
-    Alert.alert('Registration Failed', error.message);
-  } finally {
-    setLoading(false);
-  }
-};
+      ]);
+    } catch (error) {
+      Alert.alert('Registration Failed', error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -81,6 +80,7 @@ const handleRegister = async () => {
       <TextInput
         style={styles.input}
         placeholder="Full Name"
+        placeholderTextColor="#999"  // Added
         value={name}
         onChangeText={setName}
         editable={!loading && dbReady}
@@ -89,6 +89,7 @@ const handleRegister = async () => {
       <TextInput
         style={styles.input}
         placeholder="Email"
+        placeholderTextColor="#999"  // Added
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
@@ -99,6 +100,7 @@ const handleRegister = async () => {
       <TextInput
         style={styles.input}
         placeholder="Password"
+        placeholderTextColor="#999"  // Added
         value={password}
         onChangeText={setPassword}
         secureTextEntry
@@ -108,6 +110,7 @@ const handleRegister = async () => {
       <TextInput
         style={styles.input}
         placeholder="Confirm Password"
+        placeholderTextColor="#999"  // Added
         value={confirmPassword}
         onChangeText={setConfirmPassword}
         secureTextEntry
@@ -162,6 +165,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ddd',
     fontSize: 16,
+    color: '#000', // Added explicit text color
   },
   button: {
     backgroundColor: '#34C759',
